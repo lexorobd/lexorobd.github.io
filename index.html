@@ -1,5 +1,175 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lexoro</title>
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#fff7ec;color:#222;text-align:center}h1{font-size:42px;margin:0 0 8px;color:#ff6a00}p{font-size:18px;margin:4px}</style>
-</head><body><div><h1>Lexoro</h1><p>নতুন অফার আসছে শীঘ্রই!</p><p>📞 01815849575</p></div></body></html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small Duck খেলনা | Lexoro</title>
+<meta name="description" content="Small Duck সিঁড়ি বেয়ে ওঠা হাঁসের মিউজিক্যাল খেলনা। সারা দেশে হোম ডেলিভারি। Lexoro">
+<meta property="og:title" content="Small Duck - হাঁসের সিঁড়ি খেলনা | Lexoro">
+<meta property="og:description" content="ছোট্ট সোনামণির মোবাইল ছুটি দেওয়ার জাদুকরী খেলনা! সারা দেশে হোম ডেলিভারি।">
+<meta property="og:image" content="https://lexorobd.github.io/img/duck1.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#fffaf0;color:#2b2b2b;line-height:1.55}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+header{background:#ff8a00;color:#fff;text-align:center;padding:10px 0;font-weight:700;font-size:22px;letter-spacing:1px}
+.hero{text-align:center;padding:16px 0 6px}
+.hero h1{font-size:25px;line-height:1.35;margin:6px 0 8px;color:#d35400}
+.hero img{width:100%;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.price{margin:14px 0;font-size:20px}
+.price .now{font-size:34px;font-weight:700;color:#e63946}
+.price .old{text-decoration:line-through;color:#888;margin-left:8px;font-size:22px}
+.badge{display:inline-block;background:#e63946;color:#fff;border-radius:20px;padding:4px 14px;font-weight:700;font-size:16px;margin-bottom:6px;animation:pulse 1.6s infinite}
+.save{color:#2e7d32;font-weight:700;font-size:17px}
+.btn{display:block;width:100%;background:linear-gradient(180deg,#ff4d4d,#e60000);color:#fff;border:none;border-radius:14px;padding:15px;font-size:21px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 #a30000,0 8px 16px rgba(230,0,0,.3);text-decoration:none;text-align:center;animation:pulse 1.6s infinite}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a30000}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.sec{background:#fff;border-radius:16px;padding:16px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.sec h2{margin:0 0 10px;font-size:21px;color:#d35400;text-align:center}
+.feat{list-style:none;padding:0;margin:0}
+.feat li{padding:8px 0 8px 34px;position:relative;font-size:17px;border-bottom:1px dashed #eee}
+.feat li:last-child{border:none}
+.feat li:before{content:"✔";position:absolute;left:4px;top:7px;background:#2ecc71;color:#fff;width:22px;height:22px;border-radius:50%;font-size:13px;display:flex;align-items:center;justify-content:center}
+video{width:100%;border-radius:14px;background:#000}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal img{width:100%;border-radius:12px;aspect-ratio:1/1;object-fit:cover}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;padding:12px;border:2px solid #ffd59e;border-radius:10px;font-size:17px;font-family:inherit;background:#fffdf8}
+input:focus,textarea:focus{outline:none;border-color:#ff8a00}
+.area{display:flex;gap:8px}
+.area label{flex:1;margin:0;border:2px solid #ffd59e;border-radius:10px;padding:10px;font-weight:600;text-align:center;cursor:pointer}
+.area input{width:auto;margin-right:4px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:10px;border:none;background:#ff8a00;color:#fff;font-size:24px;font-weight:700;cursor:pointer}
+.qty span{font-size:22px;font-weight:700;min-width:30px;text-align:center}
+.sum{background:#fff4e0;border-radius:12px;padding:12px;margin:14px 0;font-size:17px}
+.sum div{display:flex;justify-content:space-between;padding:3px 0}
+.sum .tot{font-weight:700;font-size:20px;color:#e63946;border-top:1px solid #ffd59e;margin-top:6px;padding-top:8px}
+.call{text-align:center;font-size:17px}
+.call a{color:#d35400;font-weight:700;text-decoration:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:8px 12px;background:rgba(255,250,240,.96);box-shadow:0 -3px 10px rgba(0,0,0,.08);z-index:9}
+.sticky .btn{max-width:536px;margin:0 auto;padding:12px;font-size:19px}
+footer{text-align:center;color:#888;font-size:14px;padding:18px 0 90px}
+.err{color:#e60000;font-size:15px;display:none;margin-top:6px}
+</style>
+</head>
+<body>
+<header>LEXORO</header>
+<div class="wrap">
+
+<section class="hero">
+  <h1>ছোট্ট সোনামণির মোবাইল ছুটি দেওয়ার জাদুকরী খেলনা! 🐥</h1>
+  <img src="img/duck1.svg" alt="Small Duck সিঁড়ি খেলনা">
+  <div class="price" id="priceBox"></div>
+  <a href="#order" class="btn">এখনই অর্ডার করুন</a>
+</section>
+
+<section class="sec">
+  <h2>🎥 খেলনাটি চালু অবস্থায় দেখুন</h2>
+  <video id="vid" poster="img/video-poster.svg" controls playsinline preload="metadata"></video>
+</section>
+
+<section class="sec">
+  <h2>কেন বাচ্চারা এটা এত পছন্দ করে?</h2>
+  <ul class="feat">
+    <li>হাঁসগুলো নিজে নিজে সিঁড়ি বেয়ে ওঠে আর স্লাইড দিয়ে নেমে আসে</li>
+    <li>মজার মিউজিক বাজে, বাচ্চারা হাসিতে মেতে ওঠে</li>
+    <li>মোবাইল থেকে দূরে রাখতে দারুণ কাজে দেয়</li>
+    <li>বাবা-মা আর বাচ্চা একসাথে খেলার সুযোগ</li>
+    <li>সেটে থাকছে অনেকগুলো কিউট হলুদ হাঁস</li>
+    <li>সাইজ: প্রায় ২৭.৫ × ১৪ × ২৪.৫ সেমি</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2>📸 আরও ছবি</h2>
+  <div class="gal">
+    <img src="img/duck2.svg" alt="বাচ্চা খেলছে" loading="lazy">
+    <img src="img/duck3.svg" alt="মা ও বাচ্চা" loading="lazy">
+    <img src="img/duck4.svg" alt="Small Duck" loading="lazy">
+    <img src="img/duck6.svg" alt="সাইজ" loading="lazy">
+  </div>
+</section>
+
+<section class="sec">
+  <h2>🚚 ডেলিভারি</h2>
+  <ul class="feat">
+    <li>সারা দেশে হোম ডেলিভারি</li>
+    <li id="dlvText"></li>
+  </ul>
+</section>
+
+<section class="sec" id="order">
+  <h2>📝 অর্ডার করতে নিচের ফর্মটি পূরণ করুন</h2>
+  <label for="nm">আপনার নাম *</label>
+  <input id="nm" placeholder="আপনার নাম লিখুন">
+  <label for="ph">মোবাইল নম্বর *</label>
+  <input id="ph" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX">
+  <label for="ad">সম্পূর্ণ ঠিকানা *</label>
+  <textarea id="ad" rows="2" placeholder="বাসা, রোড, এলাকা, থানা, জেলা"></textarea>
+  <label>ডেলিভারি এলাকা *</label>
+  <div class="area">
+    <label><input type="radio" name="ar" value="in" checked> ঢাকার ভিতরে</label>
+    <label><input type="radio" name="ar" value="out"> ঢাকার বাইরে</label>
+  </div>
+  <label>পরিমাণ</label>
+  <div class="qty"><button type="button" id="mn">−</button><span id="qt">1</span><button type="button" id="pl">+</button></div>
+  <div class="sum">
+    <div><span>পণ্যের দাম</span><span id="sP"></span></div>
+    <div><span>ডেলিভারি চার্জ</span><span id="sD"></span></div>
+    <div class="tot"><span>মোট</span><span id="sT"></span></div>
+  </div>
+  <button class="btn" id="go" type="button">অর্ডার কনফার্ম করুন</button>
+  <div class="err" id="er">দয়া করে নাম, সঠিক মোবাইল নম্বর আর ঠিকানা দিন।</div>
+  <p class="call">যেকোনো প্রশ্নে কল বা WhatsApp: <a href="tel:01815849575">01815849575</a></p>
+</section>
+
+</div>
+<div class="sticky"><a href="#order" class="btn">অর্ডার করুন</a></div>
+<footer>© Lexoro · বিশ্বস্ততা, মান ও স্বল্পমূল্যে কেনাকাটা</footer>
+
+<script>
+// ===== সেটিংস =====
+var PRODUCT = "Small Duck খেলনা";
+var PRICE = 850;          // দাম (টাকা)
+var OLD_PRICE = 1250;      // আগের দাম (না থাকলে 0)
+var DLV_IN = 70, DLV_OUT = 120;
+var WA = "8801815849575";
+// ==================
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+var q=1;
+document.getElementById('priceBox').innerHTML = PRICE
+  ? (OLD_PRICE?'<div class="badge">🔥 স্পেশাল ডিসকাউন্ট অফার</div><br>':'')+'<span class="old">'+(OLD_PRICE?bn(OLD_PRICE)+' ৳':'')+'</span> <span class="now">'+bn(PRICE)+' ৳</span>'+(OLD_PRICE?'<div class="save">আপনি সাশ্রয় করছেন '+bn(OLD_PRICE-PRICE)+' টাকা! সীমিত সময়ের জন্য</div>':'')
+  : '';
+document.getElementById('dlvText').textContent='ঢাকার ভিতরে '+bn(DLV_IN)+' টাকা, ঢাকার বাইরে '+bn(DLV_OUT)+' টাকা';
+function area(){return document.querySelector('input[name=ar]:checked').value}
+function calc(){
+  var d=area()=='in'?DLV_IN:DLV_OUT, p=PRICE*q;
+  document.getElementById('qt').textContent=bn(q);
+  document.getElementById('sP').textContent=bn(p)+' ৳';
+  document.getElementById('sD').textContent=bn(d)+' ৳';
+  document.getElementById('sT').textContent=bn(p+d)+' ৳';
+  return {d:d,p:p,t:p+d};
+}
+document.getElementById('mn').onclick=function(){if(q>1){q--;calc()}};
+document.getElementById('pl').onclick=function(){q++;calc()};
+document.querySelectorAll('input[name=ar]').forEach(function(r){r.onchange=calc});
+calc();
+document.getElementById('go').onclick=function(){
+  var n=document.getElementById('nm').value.trim(),
+      ph=document.getElementById('ph').value.replace(/\D/g,''),
+      ad=document.getElementById('ad').value.trim(), er=document.getElementById('er');
+  if(!n||!ad||!/^(88)?01\d{9}$/.test(ph)){er.style.display='block';return}
+  er.style.display='none';
+  var c=calc();
+  var msg="🛒 নতুন অর্ডার (Lexoro)\n\nপণ্য: "+PRODUCT+"\nপরিমাণ: "+q+
+    "\nদাম: "+c.p+" টাকা\nডেলিভারি: "+c.d+" টাকা ("+(area()=='in'?'ঢাকার ভিতরে':'ঢাকার বাইরে')+")\nমোট: "+c.t+
+    " টাকা\n\nনাম: "+n+"\nমোবাইল: "+ph+"\nঠিকানা: "+ad;
+  window.location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+};
+(function(){var sc=document.createElement('script');sc.src='img/video.js';sc.onload=function(){try{var b=atob(window.DUCK_VIDEO),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);document.getElementById('vid').src=URL.createObjectURL(new Blob([a],{type:'video/mp4'}));window.DUCK_VIDEO=null}catch(e){}};document.body.appendChild(sc)})();
+</script>
+</body>
+</html>
