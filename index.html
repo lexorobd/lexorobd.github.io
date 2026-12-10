@@ -20,7 +20,9 @@ header{background:#ff8a00;color:#fff;text-align:center;padding:10px 0;font-weigh
 .hero img{width:100%;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .price{margin:14px 0;font-size:20px}
 .price .now{font-size:34px;font-weight:700;color:#e63946}
-.price .old{text-decoration:line-through;color:#888;margin-left:8px;font-size:22px}
+.price .old{position:relative;display:inline-block;color:#555;font-size:26px;font-weight:700;letter-spacing:1px;margin:0 6px}
+.price .old:after{content:'';position:absolute;left:-4px;right:-4px;top:52%;height:3px;background:#e63946;border-radius:2px;transform:rotate(-14deg)}
+.price .lbl{font-size:16px;color:#666}
 .badge{display:inline-block;background:#e63946;color:#fff;border-radius:20px;padding:4px 14px;font-weight:700;font-size:16px;margin-bottom:6px;animation:pulse 1.6s infinite}
 .save{color:#2e7d32;font-weight:700;font-size:17px}
 .btn{display:block;width:100%;background:linear-gradient(180deg,#ff4d4d,#e60000);color:#fff;border:none;border-radius:14px;padding:15px;font-size:21px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 #a30000,0 8px 16px rgba(230,0,0,.3);text-decoration:none;text-align:center;animation:pulse 1.6s infinite}
@@ -141,7 +143,7 @@ var WA = "8801815849575";
 function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
 var q=1;
 document.getElementById('priceBox').innerHTML = PRICE
-  ? (OLD_PRICE?'<div class="badge">🔥 স্পেশাল ডিসকাউন্ট অফার</div><br>':'')+'<span class="old">'+(OLD_PRICE?bn(OLD_PRICE)+' ৳':'')+'</span> <span class="now">'+bn(PRICE)+' ৳</span>'+(OLD_PRICE?'<div class="save">আপনি সাশ্রয় করছেন '+bn(OLD_PRICE-PRICE)+' টাকা! সীমিত সময়ের জন্য</div>':'')
+  ? (OLD_PRICE?'<div class="badge">🔥 স্পেশাল ডিসকাউন্ট অফার</div><br>':'')+(OLD_PRICE?'<span class="lbl">আগের দাম</span><span class="old">'+bn(OLD_PRICE)+' ৳</span><br><span class="lbl">এখন মাত্র</span> ':'')+'<span class="now">'+bn(PRICE)+' ৳</span>'+(OLD_PRICE?'<div class="save">আপনি সাশ্রয় করছেন '+bn(OLD_PRICE-PRICE)+' টাকা! সীমিত সময়ের জন্য</div>':'')
   : '';
 document.getElementById('dlvText').textContent='ঢাকার ভিতরে '+bn(DLV_IN)+' টাকা, ঢাকার বাইরে '+bn(DLV_OUT)+' টাকা';
 function area(){return document.querySelector('input[name=ar]:checked').value}
