@@ -139,6 +139,8 @@ var PRICE = 850;          // দাম (টাকা)
 var OLD_PRICE = 1250;      // আগের দাম (না থাকলে 0)
 var DLV_IN = 70, DLV_OUT = 120;
 var WA = "8801815849575";
+var CODE = "LX-001";
+var ORDERS_URL = "https://script.google.com/macros/s/AKfycbwM7ij9w6rU6NNRosuWVD80czcO7Tfbi82ktpsxym5keXcPfin7Jf2-gUL6SZh2bdVk/exec";
 // ==================
 function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
 var q=1;
@@ -165,11 +167,19 @@ document.getElementById('go').onclick=function(){
       ad=document.getElementById('ad').value.trim(), er=document.getElementById('er');
   if(!n||!ad||!/^(88)?01\d{9}$/.test(ph)){er.style.display='block';return}
   er.style.display='none';
-  var c=calc();
+  var c=calc(), btn=this, ar=(area()=='in'?'ঢাকার ভিতরে':'ঢাকার বাইরে');
   var msg="🛒 নতুন অর্ডার (Lexoro)\n\nপণ্য: "+PRODUCT+"\nপরিমাণ: "+q+
-    "\nদাম: "+c.p+" টাকা\nডেলিভারি: "+c.d+" টাকা ("+(area()=='in'?'ঢাকার ভিতরে':'ঢাকার বাইরে')+")\nমোট: "+c.t+
+    "\nদাম: "+c.p+" টাকা\nডেলিভারি: "+c.d+" টাকা ("+ar+")\nমোট: "+c.t+
     " টাকা\n\nনাম: "+n+"\nমোবাইল: "+ph+"\nঠিকানা: "+ad;
-  window.location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+  var wa="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+  btn.disabled=true; btn.textContent="অর্ডার পাঠানো হচ্ছে…";
+  fetch(ORDERS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({action:"order",order:{name:n,phone:ph,address:ad,area:ar,delivery:c.d,code:CODE,product:PRODUCT,qty:q,price:PRICE,total:c.t,page:"Lexoro landing"}})})
+  .then(function(r){return r.json()}).then(function(res){
+    if(!res||!res.ok) throw 0;
+    document.getElementById('order').innerHTML='<h2>✅ ধন্যবাদ! আপনার অর্ডারটি গ্রহণ করা হয়েছে</h2><p style="text-align:center;font-size:18px">অর্ডার নম্বর: <b>'+res.id+'</b><br>মোট: <b>'+bn(c.t)+' ৳</b><br>আমরা শীঘ্রই কল করে অর্ডারটি কনফার্ম করব।</p><a class="btn" href="'+wa+'">WhatsApp-এ মেসেজ দিন (ঐচ্ছিক)</a>';
+    location.hash='order';
+  }).catch(function(){ window.location.href=wa; });
 };
 (function(){var sc=document.createElement('script');sc.src='img/video.js';sc.onload=function(){try{var b=atob(window.DUCK_VIDEO),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);document.getElementById('vid').src=URL.createObjectURL(new Blob([a],{type:'video/mp4'}));window.DUCK_VIDEO=null}catch(e){}};document.body.appendChild(sc)})();
 </script>
