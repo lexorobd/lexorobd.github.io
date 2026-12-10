@@ -140,8 +140,11 @@ var OLD_PRICE = 1250;      // আগের দাম (না থাকলে 0)
 var DLV_IN = 70, DLV_OUT = 120;
 var WA = "8801815849575";
 var CODE = "LX-001";
+var PIXEL_ID = "";   // Meta Pixel ID এখানে বসবে
 var ORDERS_URL = "https://script.google.com/macros/s/AKfycbwM7ij9w6rU6NNRosuWVD80czcO7Tfbi82ktpsxym5keXcPfin7Jf2-gUL6SZh2bdVk/exec";
 // ==================
+if(PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);fbq('track','PageView');fbq('track','ViewContent',{content_name:PRODUCT,value:PRICE,currency:'BDT'});}
+function px(ev,d){if(window.fbq)fbq('track',ev,d)}
 function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
 var q=1;
 document.getElementById('priceBox').innerHTML = PRICE
@@ -172,11 +175,13 @@ document.getElementById('go').onclick=function(){
     "\nদাম: "+c.p+" টাকা\nডেলিভারি: "+c.d+" টাকা ("+ar+")\nমোট: "+c.t+
     " টাকা\n\nনাম: "+n+"\nমোবাইল: "+ph+"\nঠিকানা: "+ad;
   var wa="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+  px('InitiateCheckout',{value:c.t,currency:'BDT'});
   btn.disabled=true; btn.textContent="অর্ডার পাঠানো হচ্ছে…";
   fetch(ORDERS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
     body:JSON.stringify({action:"order",order:{name:n,phone:ph,address:ad,area:ar,delivery:c.d,code:CODE,product:PRODUCT,qty:q,price:PRICE,total:c.t,page:"Lexoro landing"}})})
   .then(function(r){return r.json()}).then(function(res){
     if(!res||!res.ok) throw 0;
+    px('Purchase',{value:c.t,currency:'BDT',content_name:PRODUCT,num_items:q});
     document.getElementById('order').innerHTML='<h2>✅ ধন্যবাদ! আপনার অর্ডারটি গ্রহণ করা হয়েছে</h2><p style="text-align:center;font-size:18px">অর্ডার নম্বর: <b>'+res.id+'</b><br>মোট: <b>'+bn(c.t)+' ৳</b><br>আমরা শীঘ্রই কল করে অর্ডারটি কনফার্ম করব।</p><a class="btn" href="'+wa+'">WhatsApp-এ মেসেজ দিন (ঐচ্ছিক)</a>';
     location.hash='order';
   }).catch(function(){ window.location.href=wa; });
